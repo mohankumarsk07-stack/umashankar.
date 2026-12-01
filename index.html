@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Umashankar Anna!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #020817;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(rgba(0,220,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg,rgba(0,220,255,.06) 1px,transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+}
+
+.glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: #0066ff;
+    filter: blur(150px);
+    opacity: .25;
+    top: 10%;
+    left: 30%;
+    z-index: -1;
+}
+
+nav {
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #123b55;
+}
+
+.logo {
+    color: #00eaff;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav span {
+    color: #9db5c9;
+    font-size: 12px;
+}
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.chip {
+    width: 100px;
+    height: 100px;
+    border: 3px solid #00eaff;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    color: #00eaff;
+    font-size: 42px;
+    box-shadow: 0 0 30px #00cfff;
+    margin-bottom: 35px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 55px #00eaff;
+        transform: scale(1.07);
+    }
+}
+
+.small {
+    color: #00eaff;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 75px);
+    color: white;
+    text-shadow: 0 0 20px #00bfff;
+    line-height: 1.2;
+}
+
+.name {
+    color: #00eaff;
+    margin-top: 12px;
+}
+
+.subtitle {
+    color: #b5c9dc;
+    margin-top: 22px;
+    font-size: 17px;
+}
+
+button {
+    background: linear-gradient(90deg,#007bff,#00eaff);
+    color: #00101d;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #00bfff;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.section {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.section h2 {
+    color: #00eaff;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.message {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid #087b9b;
+    background: rgba(0,35,60,.65);
+    border-radius: 20px;
+    line-height: 2;
+    color: #d4e9f5;
+    box-shadow: 0 0 25px #003c66;
+}
+
+.circuit {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.component {
+    border: 1px solid #00bfff;
+    padding: 22px;
+    border-radius: 15px;
+    width: 145px;
+    background: #071b2c;
+    color: #00eaff;
+    transition: .3s;
+}
+
+.component:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #00bfff;
+}
+
+.component div {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.cake {
+    font-size: 90px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    border-top: 1px solid #123b55;
+    color: #8aa9bd;
+}
+
+footer strong {
+    color: #00eaff;
+}
+
+#surprise {
+    display: none;
+    padding: 25px;
+    color: #00eaff;
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<canvas id="fireworks"></canvas>
+
+<nav>
+    <div class="logo">⚡ BIRTHDAY.EXE</div>
+    <span>01 DECEMBER | SPECIAL DAY</span>
+</nav>
+
+<section class="hero">
+
+    <div class="chip">⚡</div>
+
+    <div class="small">SYSTEM BOOTED SUCCESSFULLY...</div>
+
+    <h1>HAPPY BIRTHDAY</h1>
+
+    <h1 class="name">UMASHANKAR ANNA!</h1>
+
+    <p class="subtitle">
+        A special day for a special person ❤️
+    </p>
+
+    <button onclick="celebrate()">
+        ⚡ ACTIVATE SURPRISE
+    </button>
+
+    <div id="surprise">
+        🎉 HAPPY BIRTHDAY ANNA! 🎉<br>
+        Wishing you success, happiness and endless achievements! ❤️
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>💙 A Special Message</h2>
+
+    <div class="message">
+        Dear Umashankar Anna,<br><br>
+
+        You are not just an ordinary person.
+        You are an inspiration and a wonderful person.
+
+        May your life be filled with happiness,
+        success, new opportunities and amazing achievements.
+
+        Keep learning, keep creating and keep shining!
+
+        <br><br>
+
+        Wishing you a fantastic birthday
+        and a bright future ahead! 🚀
+
+        <br><br>
+        With lots of love and respect ❤️
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>⚡ TECHNOLOGY WORLD</h2>
+
+    <p style="color:#9db5c9">
+        A birthday celebration powered by electronics!
+    </p>
+
+    <div class="circuit">
+
+        <div class="component">
+            <div>🔌</div>
+            MICROCONTROLLER
+        </div>
+
+        <div class="component">
+            <div>⚡</div>
+            CIRCUIT DESIGN
+        </div>
+
+        <div class="component">
+            <div>💻</div>
+            SOFTWARE
+        </div>
+
+        <div class="component">
+            <div>🤖</div>
+            INNOVATION
+        </div>
+
+        <div class="component">
+            <div>🚀</div>
+            FUTURE TECH
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>🎂 BIRTHDAY CELEBRATION</h2>
+
+    <div class="cake">🎂</div>
+
+    <h2 style="margin-top:20px">
+        MAKE EVERY MOMENT SPECIAL!
+    </h2>
+
+    <p style="color:#b5c9dc">
+        Another year. Another milestone. Endless possibilities.
+    </p>
+
+    <a href="https://umashankar-durairaj-portfolio-1.ai.studio/"
+       target="_blank"
+       style="text-decoration:none">
+
+        <button>🌐 VISIT YOUR PORTFOLIO</button>
+
+    </a>
+
+</section>
+
+<footer>
+    Made with ❤️ and ⚡<br><br>
+    A Special Birthday Creation for
+    <strong>UMASHANKAR ANNA</strong><br><br>
+    © 2026 | Birthday Special
+</footer>
+
+<script>
+function celebrate() {
+    document.getElementById("surprise").style.display = "block";
+    startFireworks();
+
+    document.getElementById("surprise")
+        .scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+let particles = [];
+
+function startFireworks() {
+    for(let i=0;i<180;i++) {
+        const angle = Math.random()*Math.PI*2;
+        const speed = Math.random()*7+2;
+
+        particles.push({
+            x: canvas.width/2,
+            y: canvas.height/2,
+            vx: Math.cos(angle)*speed,
+            vy: Math.sin(angle)*speed,
+            life: 100,
+            color: `hsl(${Math.random()*360},100%,60%)`
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i)=>{
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .04;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0,p.life/100);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,3,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.life<=0) particles.splice(i,1);
+    });
+
+    ctx.globalAlpha=1;
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
